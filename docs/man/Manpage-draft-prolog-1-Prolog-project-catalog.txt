@@ -1,0 +1,66 @@
+.\" prolog(1) manual page draft for the prolog repo (GR00T-User-706).
+.\" Intended install path: man/man1/prolog.1 in the prolog repo.
+.\" Entry point: setup.py console_scripts prolog = prolog.main:main.
+.TH PROLOG 1 "2026-12-06" "prolog" "User Commands"
+.SH NAME
+prolog \- classify, catalog, and manage creative and development projects
+.SH SYNOPSIS
+.B prolog
+\fICOMMAND\fR [\fIARGS\fR]
+.SH DESCRIPTION
+Prolog is a unified project catalog system with three front ends: a CLI,
+a Textual TUI dashboard, and a Tkinter GUI. It classifies files and
+folders, hashes them, detects duplicates, maintains a live JSON
+inventory, generates random project ideas, and can open projects in the
+Kate editor automatically.
+.SH COMMANDS
+.TP
+.B tui
+Launch the Textual TUI dashboard.
+.TP
+.B gui
+Launch the Tkinter GUI.
+.TP
+.B list
+List all cataloged projects.
+.TP
+.BI classify " PATH" " \-c CATEGORY"
+Classify an existing file or directory.
+.I PATH
+is the file or directory to classify.
+.I CATEGORY
+defaults to
+.B in_progress
+and accepts:
+.BR idea ,
+.BR started ,
+.BR in_progress ,
+.BR working ,
+.BR finished ,
+.BR broken .
+.TP
+.B start
+Start the new-project wizard.
+.TP
+.BI open " PROJECT_ID"
+Open the project with the given catalog ID in Kate.
+.SH EXAMPLES
+.TP
+Classify a directory as finished:
+.B prolog classify ~/code/mytool \-c finished
+.TP
+Open project 17 in Kate:
+.B prolog open 17
+.SH FILES
+The project inventory is a live JSON store maintained by the catalog
+manager; see
+.IR prolog/manager.py .
+.SH EXIT STATUS
+.TP
+.B 0
+Command completed successfully.
+.TP
+.B non-zero
+Invalid arguments or catalog error (argparse exit codes apply).
+.SH SEE ALSO
+.BR kate (1)
